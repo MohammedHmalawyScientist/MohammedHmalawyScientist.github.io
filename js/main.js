@@ -206,48 +206,6 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* ---------- Contact form (mailto, validated) ---------- */
-  const form = $('#contact-form');
-  const status = $('#cf-status');
-  const TO = 'Eng.MohammedHmalawy@gmail.com';
-  const rules = {
-    name: (v) => v.trim().length >= 2 || 'Please enter your name.',
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address.',
-    message: (v) => v.trim().length >= 10 || 'Please write at least 10 characters.',
-  };
-  const check = (name) => {
-    const input = form.elements[name];
-    const res = rules[name](input.value);
-    const field = input.closest('.field');
-    const err = $('#cf-' + name + '-error');
-    const ok = res === true;
-    field.classList.toggle('has-error', !ok);
-    input.setAttribute('aria-invalid', String(!ok));
-    if (!ok) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby');
-    err.textContent = ok ? '' : res;
-    return ok;
-  };
-  Object.keys(rules).forEach((n) => form.elements[n].addEventListener('blur', () => { if (form.elements[n].value) check(n); }));
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    status.className = 'form-status';
-    const results = Object.keys(rules).map(check);
-    if (results.includes(false)) {
-      status.textContent = 'Please fix the highlighted fields.';
-      status.classList.add('is-error');
-      form.querySelector('[aria-invalid="true"]').focus();
-      return;
-    }
-    const name = form.elements.name.value.trim();
-    const from = form.elements.email.value.trim();
-    const msg = form.elements.message.value.trim();
-    const subject = `Portfolio enquiry from ${name}`;
-    const body = `${msg}\n\n${name}\n${from}`;
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = `Your email app should now open with the message ready to send. If nothing opened, please email ${TO} directly.`;
-    status.classList.add('is-success');
-  });
-
   /* ---------- Misc ---------- */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

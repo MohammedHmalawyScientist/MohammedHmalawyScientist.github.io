@@ -326,6 +326,14 @@ body.dialog-open { overflow: hidden; }
 .form-status { margin: .9rem 0 0; font-size: .9rem; }
 .form-status:empty { display: none; }
 .form-status.is-success { color: #0b6b4f; }
+.form-status.is-info { color: var(--text); }
+.form-status a { font-weight: 600; }
+.btn-send { padding-block: 1rem; font-size: 1.02rem; }
+.btn-send .icon { width: 1.3em; height: 1.3em; }
+.btn:disabled { opacity: .65; cursor: default; transform: none; }
+.contact-alt { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.alt-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0; border: 0; background: none; font: 600 .9rem/1.2 var(--font); color: var(--blue-600); text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
+.alt-link:hover { color: var(--navy-700); text-decoration: underline; }
 .form-status.is-error { color: #b42318; }
 
 /* 14. Footer --------------------------------------------------------------- */

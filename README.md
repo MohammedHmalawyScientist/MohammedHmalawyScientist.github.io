@@ -19,7 +19,9 @@ Personal_Portfolio/
 ├── index.html                 # all sections, SEO and Open Graph tags, inline SVG icon sprite (incl. LinkedIn/GitHub)
 ├── css/styles.css             # design tokens at the top (colors, spacing, radii)
 ├── js/data.js                 # ALL project content: edit projects here
-├── js/main.js                 # navigation, scroll reveal, project cards, filters, dialog, contact form
+├── js/main.js                 # navigation, scroll reveal, project cards, filters, dialog
+├── js/config.js               # public settings: WhatsApp number, contact channel
+├── js/contact.js              # contact form: validation, WhatsApp link, copy email
 ├── assets/
 │   ├── cv/Mohamed_Fawzy_Senior_BI_Engineer_CV.pdf   # copy of the approved CV (unchanged)
 │   └── img/
@@ -58,7 +60,7 @@ All text comes from the approved Master CV and `CV_Master/Professional_Experienc
 
 ## Behavior notes
 
-- **Contact form:** validates input, then opens the visitor’s email app (`mailto:`). It does not send anything itself. To send directly from the site, connect a form service such as Formspree or Netlify Forms (instructions in their docs) and update the submit handler in `main.js`.
+- **Contact form:** checks that Name and Message are filled in, then opens WhatsApp (`wa.me`) with the message ready. The visitor presses Send in WhatsApp; the site itself sends nothing. Change the number in `js/config.js` (digits only, no `+`). To add a real website form later, add a channel to `CHANNELS` in `js/contact.js` and select it in `js/config.js`; keep any secret keys on a server.
 - **Accessibility:** skip link, semantic landmarks, keyboard-operable menu, native `<dialog>` with focus return, `aria-pressed` filters, and `prefers-reduced-motion` support (animations are off when the visitor’s system asks for reduced motion).
 - **Deep links:** `#project-<id>` opens a project dialog directly, for example `#project-healthcare-analytics`.
 - **Card illustrations:** the graphics on project cards are decorative SVGs, not screenshots.
