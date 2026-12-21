@@ -21,7 +21,7 @@
   const clean = (s) => String(s).replace(/\p{Surrogate}/gu, '\uFFFD').replace(/\r\n?/g, '\n').trim();
 
   const buildMessage = ({ name, message }) =>
-    `Portfolio Website Inquiry\nName: ${clean(name)}\nMessage: ${clean(message)}`;
+    `Mohamed Fawzy Portfolio\nName: ${clean(name)}\nMessage: ${clean(message)}`;
 
   function buildWhatsAppUrl(number, data) {
     if (!/^[1-9]\d{7,14}$/.test(number || '')) throw new Error('Invalid whatsappNumber in js/config.js');
